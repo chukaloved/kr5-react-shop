@@ -40,6 +40,20 @@ npm run dev
 - в карточке есть кнопка «Добавить», карточка вызывает `onAddToCart` из родителя;
 - добавлен счётчик добавленных товаров и кнопка «Сбросить фильтры».
 
+## Практическая работа №21
+
+- создана страница `OrderPage` с controlled-формой: значения полей хранятся в объекте
+  `formData`, один обработчик `handleFieldChange` обновляет поле по атрибуту `name`;
+- создан компонент `FormField`: `label` связан с полем через `htmlFor`, ошибка выводится
+  под полем, у поля ставятся `aria-invalid` и `aria-describedby`;
+- валидация вынесена в `src/utils/formValidation.js`, функция возвращает объект ошибок;
+- ошибки показываются после первой попытки отправки, `alert()` не используется;
+- черновик формы сохраняется в `localStorage` через `useEffect` при каждом изменении
+  `formData`, а читается один раз функцией-инициализатором `useState(loadDraft)`.
+  Так черновик не перезаписывается пустой формой при первом рендере (в режиме
+  `StrictMode` эффекты в разработке запускаются дважды);
+- счётчик добавленных товаров тоже сохраняется в `localStorage`.
+
 ## Структура проекта
 
 ```text
@@ -49,6 +63,7 @@ kr5-react-shop/
 ├── src/
 │   ├── components/
 │   │   ├── CatalogControls.jsx
+│   │   ├── FormField.jsx
 │   │   ├── Header.jsx
 │   │   ├── Footer.jsx
 │   │   ├── ProductCard.jsx
@@ -56,8 +71,10 @@ kr5-react-shop/
 │   ├── data/
 │   │   └── products.js
 │   ├── pages/
-│   │   └── CatalogPage.jsx
+│   │   ├── CatalogPage.jsx
+│   │   └── OrderPage.jsx
 │   ├── utils/
+│   │   ├── formValidation.js
 │   │   └── productUtils.js
 │   ├── App.jsx
 │   ├── App.css
