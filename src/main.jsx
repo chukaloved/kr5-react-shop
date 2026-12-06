@@ -3,22 +3,19 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { ThemeProvider } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
 import './index.css';
 import App from './App.jsx';
+import AppThemeProvider from './context/AppThemeProvider';
 import ShopProvider from './context/ShopProvider';
-import { muiTheme } from './theme/muiTheme';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <ThemeProvider theme={muiTheme}>
-        <CssBaseline />
+      <AppThemeProvider>
         <ShopProvider>
           <App />
         </ShopProvider>
-      </ThemeProvider>
+      </AppThemeProvider>
     </BrowserRouter>
   </StrictMode>
 );
