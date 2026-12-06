@@ -28,6 +28,18 @@ npm run dev
 - список товаров выводится через `map()` с `key={product.id}`;
 - изображения лежат в `public/images`.
 
+## Практическая работа №20
+
+- создана страница `CatalogPage`, она хранит состояние каталога через `useState`:
+  `searchQuery`, `selectedCategory`, `sortType`, `addedCount`;
+- создан компонент `CatalogControls`: поле поиска и два списка, все поля контролируемые
+  (`value` + `onChange`), значения и обработчики приходят через props;
+- функции поиска, фильтрации и сортировки вынесены в `src/utils/productUtils.js`,
+  они не зависят от React и сортируют копию массива;
+- выводится количество найденных товаров и пустое состояние;
+- в карточке есть кнопка «Добавить», карточка вызывает `onAddToCart` из родителя;
+- добавлен счётчик добавленных товаров и кнопка «Сбросить фильтры».
+
 ## Структура проекта
 
 ```text
@@ -36,12 +48,17 @@ kr5-react-shop/
 │   └── images/
 ├── src/
 │   ├── components/
+│   │   ├── CatalogControls.jsx
 │   │   ├── Header.jsx
 │   │   ├── Footer.jsx
 │   │   ├── ProductCard.jsx
 │   │   └── ProductList.jsx
 │   ├── data/
 │   │   └── products.js
+│   ├── pages/
+│   │   └── CatalogPage.jsx
+│   ├── utils/
+│   │   └── productUtils.js
 │   ├── App.jsx
 │   ├── App.css
 │   ├── index.css
