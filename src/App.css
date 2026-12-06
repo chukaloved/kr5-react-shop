@@ -1,12 +1,123 @@
 /* Стили компонентов приложения */
 
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.card {
-  padding: 2em;
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.site-header {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.site-header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.site-header__logo {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.site-header__slogan {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.site-footer {
+  background-color: var(--color-text);
+  color: #ffffff;
+}
+
+.site-footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  font-size: 0.9rem;
+}
+
+.site-footer__inner p {
+  margin: 4px 0;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  overflow: hidden;
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 12px;
+}
+
+.product-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background-color: var(--color-surface);
+}
+
+.product-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.product-card__description {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.product-card__price {
+  margin: auto 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.product-card__rating,
+.product-card__status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.product-card__status {
+  color: var(--color-success);
+}
+
+.product-card__status--out {
+  color: var(--color-danger);
+}
+
+.products-empty {
+  padding: 24px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  text-align: center;
 }
