@@ -165,7 +165,7 @@ function ProductPage() {
             </Table>
           </Box>
 
-          <Button component={Link} to="/order" variant="contained" size="large" sx={{ alignSelf: 'start' }}>
+          <Button component={Link} to={`/order?product=${product.id}`} variant="contained" size="large" sx={{ alignSelf: 'start' }}>
             Оставить заявку
           </Button>
         </Stack>
