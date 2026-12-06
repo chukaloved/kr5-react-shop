@@ -8,7 +8,8 @@ import { useShop } from '../hooks/useShop';
 const navItems = [
   { to: '/', label: 'Главная', end: true },
   { to: '/catalog', label: 'Каталог' },
-  { to: '/order', label: 'Заявка' }
+  { to: '/order', label: 'Заявка' },
+  { to: '/favorites', label: 'Избранное' }
 ];
 
 const navButtonSx = {

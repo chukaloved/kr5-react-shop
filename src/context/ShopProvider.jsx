@@ -13,6 +13,7 @@ import { ShopContext } from './ShopContext';
 function ShopProvider({ children }) {
   const [storedCart, setStoredCart] = useLocalStorage('devicehub-cart', []);
   const [storedPromo, setPromoCode] = useLocalStorage('devicehub-promo', null);
+  const [storedFavorites, setStoredFavorites] = useLocalStorage('devicehub-favorites', []);
   const [notification, setNotification] = useState({
     open: false,
     message: '',
@@ -22,6 +23,10 @@ function ShopProvider({ children }) {
 
   const cartItems = useMemo(() => normalizeCartItems(storedCart), [storedCart]);
   const promoCode = promoCodes[storedPromo] ? storedPromo : null;
+  const favoriteIds = useMemo(
+    () => (Array.isArray(storedFavorites) ? storedFavorites.filter(Number.isInteger) : []),
+    [storedFavorites]
+  );
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
   function notify(message, severity = 'success') {
@@ -87,6 +92,20 @@ function ShopProvider({ children }) {
     setPromoCode(null);
   }
 
+  function isFavorite(productId) {
+    return favoriteIds.includes(productId);
+  }
+
+  function toggleFavorite(product) {
+    if (isFavorite(product.id)) {
+      setStoredFavorites(favoriteIds.filter((id) => id !== product.id));
+      notify(`«${product.title}» удалён из избранного.`, 'info');
+    } else {
+      setStoredFavorites([...favoriteIds, product.id]);
+      notify(`«${product.title}» добавлен в избранное.`);
+    }
+  }
+
   const value = {
     cartItems,
     cartCount,
@@ -97,6 +116,9 @@ function ShopProvider({ children }) {
     clearCart,
     applyPromoCode,
     removePromoCode,
+    favoriteIds,
+    isFavorite,
+    toggleFavorite,
     notification,
     notify,
     closeNotification: () =>

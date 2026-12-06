@@ -1,5 +1,7 @@
 // Карточка товара
 
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import {
   Box,
   Button,
@@ -8,16 +10,20 @@ import {
   CardContent,
   CardMedia,
   Chip,
+  IconButton,
   Link as MuiLink,
   Stack,
   Typography
 } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { categoryNames } from '../data/categories';
+import { useShop } from '../hooks/useShop';
 import ProductPrice from './ProductPrice';
 
 function ProductCard({ product, onAddToCart }) {
+  const { isFavorite, toggleFavorite } = useShop();
   const productUrl = `/catalog/${product.id}`;
+  const favorite = isFavorite(product.id);
 
   return (
     <Card component="article" sx={{ height: '100%', display: 'flex', flexDirection: 'column', position: 'relative' }}>
@@ -27,6 +33,15 @@ function ProductCard({ product, onAddToCart }) {
           <Chip label={`−${product.discountPercent}%`} color="error" size="small" />
         )}
       </Stack>
+
+      <IconButton
+        aria-label={`Избранное: ${product.title}`}
+        aria-pressed={favorite}
+        onClick={() => toggleFavorite(product)}
+        sx={{ position: 'absolute', top: 6, right: 6, zIndex: 1, color: favorite ? 'error.main' : 'grey.700' }}
+      >
+        {favorite ? <FavoriteIcon /> : <FavoriteBorderIcon />}
+      </IconButton>
 
       {product.image && (
         <CardMedia
