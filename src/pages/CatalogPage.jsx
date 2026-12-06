@@ -2,18 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
-import { getProducts } from '../api/productsApi';
+
 import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
+import { useProducts } from '../hooks/useProducts';
 import { getPreparedProducts } from '../utils/productUtils';
 
 const ADDED_COUNT_STORAGE_KEY = 'kr5-react-shop-added-count';
 
 function CatalogPage() {
-  const [products, setProducts] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [reloadKey, setReloadKey] = useState(0);
+  const { products, isLoading, error, retry } = useProducts();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -22,34 +20,6 @@ function CatalogPage() {
     const savedCount = localStorage.getItem(ADDED_COUNT_STORAGE_KEY);
     return Number(savedCount) || 0;
   });
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadProducts() {
-      try {
-        setIsLoading(true);
-        setError('');
-
-        const loadedProducts = await getProducts({ signal: controller.signal });
-        setProducts(loadedProducts);
-      } catch (err) {
-        if (err.name === 'AbortError') {
-          return;
-        }
-
-        setError(err.message || 'Не удалось загрузить товары.');
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    loadProducts();
-
-    return () => {
-      controller.abort();
-    };
-  }, [reloadKey]);
 
   useEffect(() => {
     localStorage.setItem(ADDED_COUNT_STORAGE_KEY, String(addedCount));
@@ -64,10 +34,6 @@ function CatalogPage() {
 
   const isFiltered =
     searchQuery !== '' || selectedCategory !== 'all' || sortType !== 'default';
-
-  function handleRetry() {
-    setReloadKey((prevKey) => prevKey + 1);
-  }
 
   function handleAddToCart(product) {
     console.log(`Товар добавлен: ${product.title}`);
@@ -93,7 +59,7 @@ function CatalogPage() {
     return (
       <Stack spacing={2} sx={{ maxWidth: 560 }}>
         <Alert severity="error">Не удалось загрузить каталог: {error}</Alert>
-        <Button variant="contained" type="button" onClick={handleRetry} sx={{ alignSelf: 'start' }}>
+        <Button variant="contained" type="button" onClick={retry} sx={{ alignSelf: 'start' }}>
           Попробовать снова
         </Button>
       </Stack>

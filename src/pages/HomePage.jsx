@@ -1,10 +1,9 @@
 // Главная страница
 
 import { Box, Button, Card, CardContent, Stack, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getProducts } from '../api/productsApi';
 import ProductList from '../components/ProductList';
+import { useProducts } from '../hooks/useProducts';
 
 const advantages = [
   {
@@ -26,22 +25,7 @@ const advantages = [
 ];
 
 function HomePage() {
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    getProducts({ signal: controller.signal })
-      .then(setProducts)
-      .catch((err) => {
-        if (err.name !== 'AbortError') {
-          console.error(err);
-        }
-      });
-
-    return () => controller.abort();
-  }, []);
-
+  const { products } = useProducts();
   const popularProducts = products.filter((product) => product.isPopular);
 
   return (
