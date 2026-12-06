@@ -1,20 +1,31 @@
 // Подвал сайта
 
+import { Box, Container, Link as MuiLink, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
+
+const footerLinks = [
+  { to: '/catalog', label: 'Каталог' },
+  { to: '/order', label: 'Оформить заказ' },
+  { to: '/cart', label: 'Корзина' }
+];
 
 function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="site-footer__inner">
-        <nav className="site-footer__nav" aria-label="Навигация в подвале">
-          <Link to="/catalog">Каталог</Link>
-          <Link to="/order">Оформить заказ</Link>
-          <Link to="/cart">Корзина</Link>
-        </nav>
-        <p>© 2026 DeviceHub. Учебный проект.</p>
-        <p>Чукалов Егор, ЭФБО-03-25 · Фронтенд и бэкенд разработка</p>
-      </div>
-    </footer>
+    <Box component="footer" sx={{ bgcolor: '#00010d', color: '#ffffff', py: 3, mt: 'auto' }}>
+      <Container maxWidth="lg">
+        <Stack component="nav" aria-label="Навигация в подвале" direction="row" spacing={2} useFlexGap flexWrap="wrap" sx={{ mb: 1 }}>
+          {footerLinks.map((item) => (
+            <MuiLink key={item.to} component={Link} to={item.to} color="inherit">
+              {item.label}
+            </MuiLink>
+          ))}
+        </Stack>
+        <Typography variant="body2">© 2026 DeviceHub. Учебный проект.</Typography>
+        <Typography variant="body2">
+          Чукалов Егор, ЭФБО-03-25 · Фронтенд и бэкенд разработка
+        </Typography>
+      </Container>
+    </Box>
   );
 }
 

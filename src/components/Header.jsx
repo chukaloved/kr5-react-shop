@@ -1,37 +1,70 @@
 // Шапка сайта и навигация
 
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import { AppBar, Badge, Box, Button, Toolbar, Typography } from '@mui/material';
 import { Link, NavLink } from 'react-router-dom';
 
+const navItems = [
+  { to: '/', label: 'Главная', end: true },
+  { to: '/catalog', label: 'Каталог' },
+  { to: '/order', label: 'Заявка' }
+];
+
+const navButtonSx = {
+  '&.active': {
+    bgcolor: 'common.white',
+    color: 'primary.main'
+  }
+};
+
 function Header() {
-  const getLinkClassName = ({ isActive }) =>
-    isActive ? 'site-nav__link site-nav__link--active' : 'site-nav__link';
-
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <div className="site-header__brand">
-          <Link className="site-header__logo" to="/">
+    <AppBar position="sticky" elevation={0}>
+      <Toolbar sx={{ gap: 1, flexWrap: 'wrap', py: 1 }}>
+        <Box sx={{ flexGrow: 1 }}>
+          <Typography
+            variant="h6"
+            component={Link}
+            to="/"
+            sx={{ color: 'inherit', textDecoration: 'none', fontWeight: 700 }}
+          >
             DeviceHub
-          </Link>
-          <p className="site-header__slogan">Компьютерная периферия</p>
-        </div>
+          </Typography>
+          <Typography variant="body2" sx={{ opacity: 0.85 }}>
+            Компьютерная периферия
+          </Typography>
+        </Box>
 
-        <nav className="site-nav" aria-label="Основная навигация">
-          <NavLink to="/" className={getLinkClassName} end>
-            Главная
-          </NavLink>
-          <NavLink to="/catalog" className={getLinkClassName}>
-            Каталог
-          </NavLink>
-          <NavLink to="/order" className={getLinkClassName}>
-            Заявка
-          </NavLink>
-          <NavLink to="/cart" className={getLinkClassName}>
+        <Box component="nav" aria-label="Основная навигация" sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+          {navItems.map((item) => (
+            <Button
+              key={item.to}
+              component={NavLink}
+              to={item.to}
+              end={item.end}
+              color="inherit"
+              sx={navButtonSx}
+            >
+              {item.label}
+            </Button>
+          ))}
+
+          <Button
+            component={NavLink}
+            to="/cart"
+            color="inherit"
+            sx={navButtonSx}
+            startIcon={
+              <Badge badgeContent={0} color="secondary">
+                <ShoppingCartIcon />
+              </Badge>
+            }
+          >
             Корзина
-          </NavLink>
-        </nav>
-      </div>
-    </header>
+          </Button>
+        </Box>
+      </Toolbar>
+    </AppBar>
   );
 }
 

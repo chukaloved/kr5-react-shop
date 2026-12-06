@@ -1,6 +1,7 @@
 // Страница каталога
 
 import { useEffect, useState } from 'react';
+import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
 import { getProducts } from '../api/productsApi';
 import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
@@ -80,31 +81,37 @@ function CatalogPage() {
   }
 
   if (isLoading) {
-    return <p className="status-message">Загрузка товаров...</p>;
+    return (
+      <Box sx={{ display: 'grid', placeItems: 'center', minHeight: 240 }}>
+        <CircularProgress />
+        <Typography sx={{ mt: 2 }}>Загрузка товаров...</Typography>
+      </Box>
+    );
   }
 
   if (error) {
     return (
-      <section className="info-page">
-        <h1>Не удалось загрузить каталог</h1>
-        <p className="status-message status-message--error">{error}</p>
-        <button className="button" type="button" onClick={handleRetry}>
+      <Stack spacing={2} sx={{ maxWidth: 560 }}>
+        <Alert severity="error">Не удалось загрузить каталог: {error}</Alert>
+        <Button variant="contained" type="button" onClick={handleRetry} sx={{ alignSelf: 'start' }}>
           Попробовать снова
-        </button>
-      </section>
+        </Button>
+      </Stack>
     );
   }
 
   return (
-    <section className="catalog-page" aria-labelledby="catalog-title">
-      <div className="catalog-page__header">
-        <h1 id="catalog-title">Каталог товаров</h1>
-        <p>
+    <Stack component="section" spacing={3} aria-labelledby="catalog-title">
+      <Box>
+        <Typography id="catalog-title" variant="h4" component="h1" gutterBottom>
+          Каталог товаров
+        </Typography>
+        <Typography color="text.secondary">
           Найдено товаров: <strong>{visibleProducts.length}</strong>
           {' · '}
           Добавлено товаров: <strong>{addedCount}</strong>
-        </p>
-      </div>
+        </Typography>
+      </Box>
 
       <CatalogControls
         searchQuery={searchQuery}
@@ -116,13 +123,13 @@ function CatalogPage() {
       />
 
       {isFiltered && (
-        <button className="button button--secondary" type="button" onClick={handleReset}>
+        <Button variant="outlined" type="button" onClick={handleReset} sx={{ alignSelf: 'start' }}>
           Сбросить фильтры
-        </button>
+        </Button>
       )}
 
       <ProductList products={visibleProducts} onAddToCart={handleAddToCart} />
-    </section>
+    </Stack>
   );
 }
 

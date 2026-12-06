@@ -1,46 +1,10 @@
 /* Базовые стили */
 
-:root {
-  --color-bg: #ffffff;
-  --color-text: #00010d;
-  --color-muted: #6b5f57;
-  --color-primary: #73482f;
-  --color-primary-dark: #40241a;
-  --color-on-primary: #ffffff;
-  --color-border: #a69b92;
-  --color-surface: #f4f1ee;
-  --color-danger: #b00020;
-  --color-success: #168a2f;
-  --radius: 12px;
-
-  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  line-height: 1.5;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-}
-
 img {
-  display: block;
   max-width: 100%;
-  height: auto;
-}
-
-a {
-  color: var(--color-primary);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid #73482f;
   outline-offset: 2px;
 }

@@ -96,6 +96,20 @@ npm run dev
 Проверка ошибки: временно переименовать `public/products.json` — каталог покажет
 сообщение об ошибке и кнопку повторной загрузки.
 
+## Практическая работа №24
+
+- установлены `@mui/material`, `@mui/icons-material`, `@emotion/react`, `@emotion/styled`;
+- создана тема `src/theme/muiTheme.js` с палитрой DeviceHub (коричневый `#73482f`,
+  тёмный `#00010d`), приложение обёрнуто в `ThemeProvider` и `CssBaseline`;
+- `Header` — `AppBar` + `Toolbar`, пункты меню — `Button component={NavLink}`,
+  активный раздел подсвечивается по классу `active`, который ставит `NavLink`;
+- `ProductCard` — `Card`, `CardMedia`, `Chip` (категория, наличие, рейтинг);
+- `CatalogControls` — `TextField` и `Select`, поля по-прежнему контролируемые;
+- `FormField` — `TextField`, ошибка выводится через `error` и `helperText`;
+- загрузка — `CircularProgress`, ошибки и сообщения формы — `Alert`;
+- маршруты и API-слой не изменились, логика осталась в тех же компонентах;
+- неиспользуемый `App.css` удалён.
+
 ## Структура проекта
 
 ```text
@@ -125,8 +139,9 @@ kr5-react-shop/
 │   ├── utils/
 │   │   ├── formValidation.js
 │   │   └── productUtils.js
+│   ├── theme/
+│   │   └── muiTheme.js
 │   ├── App.jsx
-│   ├── App.css
 │   ├── index.css
 │   └── main.jsx
 ├── README.md

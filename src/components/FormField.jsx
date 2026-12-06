@@ -1,5 +1,7 @@
 // Поле формы с подписью и текстом ошибки
 
+import { TextField } from '@mui/material';
+
 function FormField({
   label,
   name,
@@ -8,42 +10,25 @@ function FormField({
   error,
   onChange,
   placeholder = '',
-  as = 'input'
+  as = 'input',
+  required = false
 }) {
-  const fieldId = `order-${name}`;
-  const errorId = `${fieldId}-error`;
-
-  const commonProps = {
-    id: fieldId,
-    name,
-    value,
-    onChange,
-    placeholder,
-    'aria-invalid': error ? 'true' : undefined,
-    'aria-describedby': error ? errorId : undefined,
-    className: error
-      ? 'form-field__control form-field__control--error'
-      : 'form-field__control'
-  };
-
   return (
-    <div className="form-field">
-      <label className="form-field__label" htmlFor={fieldId}>
-        {label}
-      </label>
-
-      {as === 'textarea' ? (
-        <textarea {...commonProps} rows="4" />
-      ) : (
-        <input {...commonProps} type={type} />
-      )}
-
-      {error && (
-        <p className="form-field__error" id={errorId}>
-          {error}
-        </p>
-      )}
-    </div>
+    <TextField
+      id={`order-${name}`}
+      label={label}
+      name={name}
+      type={type}
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder}
+      required={required}
+      error={Boolean(error)}
+      helperText={error || ' '}
+      fullWidth
+      multiline={as === 'textarea'}
+      rows={as === 'textarea' ? 4 : undefined}
+    />
   );
 }
 

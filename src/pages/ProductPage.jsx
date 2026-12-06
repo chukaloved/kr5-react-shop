@@ -1,5 +1,20 @@
 // Страница товара
 
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import {
+  Alert,
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  Paper,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableRow,
+  Typography
+} from '@mui/material';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getProductById } from '../api/productsApi';
@@ -49,80 +64,107 @@ function ProductPage() {
   }
 
   if (isLoading) {
-    return <p className="status-message">Загрузка товара...</p>;
+    return (
+      <Box sx={{ display: 'grid', placeItems: 'center', minHeight: 240 }}>
+        <CircularProgress />
+        <Typography sx={{ mt: 2 }}>Загрузка товара...</Typography>
+      </Box>
+    );
   }
 
   if (error) {
     return (
-      <section className="info-page">
-        <h1>Не удалось загрузить товар</h1>
-        <p className="status-message status-message--error">{error}</p>
-        <button className="button" type="button" onClick={handleRetry}>
+      <Stack spacing={2} sx={{ maxWidth: 560 }}>
+        <Alert severity="error">Не удалось загрузить товар: {error}</Alert>
+        <Button variant="contained" type="button" onClick={handleRetry} sx={{ alignSelf: 'start' }}>
           Попробовать снова
-        </button>
-      </section>
+        </Button>
+      </Stack>
     );
   }
 
   if (!product) {
     return (
-      <section className="info-page">
-        <h1>Товар не найден</h1>
-        <p>Проверьте адрес страницы или вернитесь в каталог.</p>
-        <Link className="button" to="/catalog">
+      <Stack spacing={2} sx={{ maxWidth: 560 }}>
+        <Typography variant="h4" component="h1">
+          Товар не найден
+        </Typography>
+        <Alert severity="warning">Проверьте адрес страницы или вернитесь в каталог.</Alert>
+        <Button component={Link} to="/catalog" variant="contained" sx={{ alignSelf: 'start' }}>
           Вернуться в каталог
-        </Link>
-      </section>
+        </Button>
+      </Stack>
     );
   }
 
   return (
-    <section className="product-page">
-      <Link className="back-link" to="/catalog">
-        ← Назад в каталог
-      </Link>
+    <Box component="section">
+      <Button component={Link} to="/catalog" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        Назад в каталог
+      </Button>
 
-      <article className="product-details">
-        <img
-          className="product-details__image"
-          src={`${import.meta.env.BASE_URL}${product.image}`}
-          alt={product.alt || product.title}
-          width={product.imageWidth}
-          height={product.imageHeight}
-        />
+      <Box
+        component="article"
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+          gap: 4,
+          alignItems: 'start'
+        }}
+      >
+        <Paper elevation={0} sx={{ bgcolor: '#ffffff', border: 1, borderColor: 'divider', p: 2 }}>
+          <Box
+            component="img"
+            src={`${import.meta.env.BASE_URL}${product.image}`}
+            alt={product.alt || product.title}
+            sx={{ display: 'block', width: '100%', maxHeight: 420, objectFit: 'contain' }}
+          />
+        </Paper>
 
-        <div className="product-details__content">
-          <h1>{product.title}</h1>
-          <p>{product.description}</p>
-          <p>
-            <strong>Категория:</strong> {categoryNames[product.category]}
-          </p>
-          <p>
-            <strong>Рейтинг:</strong> {product.rating}
-          </p>
-          <p>
-            <strong>Статус:</strong> {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
-          </p>
-          <p className="product-details__price">{formatPrice(product.price)}</p>
+        <Stack spacing={2}>
+          <Typography variant="h4" component="h1">
+            {product.title}
+          </Typography>
 
-          <table className="specs">
-            <caption>Характеристики</caption>
-            <tbody>
-              {product.specs.map((spec) => (
-                <tr key={spec.name}>
-                  <th scope="row">{spec.name}</th>
-                  <td>{spec.value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+            <Chip label={categoryNames[product.category]} variant="outlined" />
+            <Chip
+              label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
+              color={product.isAvailable ? 'success' : 'default'}
+            />
+            <Chip label={`Рейтинг ${product.rating}`} variant="outlined" />
+          </Stack>
 
-          <Link className="button" to="/order">
+          <Typography color="text.secondary">{product.description}</Typography>
+
+          <Typography variant="h4" component="p" sx={{ fontWeight: 700 }}>
+            {formatPrice(product.price)}
+          </Typography>
+
+          <Box>
+            <Typography variant="h6" component="h2" gutterBottom>
+              Характеристики
+            </Typography>
+            <Table size="small" aria-label="Характеристики товара">
+              <TableBody>
+                {product.specs.map((spec) => (
+                  <TableRow key={spec.name}>
+                    <TableCell component="th" scope="row" sx={{ fontWeight: 600, width: '40%' }}>
+                      {spec.name}
+                    </TableCell>
+                    <TableCell>{spec.value}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Box>
+
+          <Button component={Link} to="/order" variant="contained" size="large" sx={{ alignSelf: 'start' }}>
             Оставить заявку
-          </Link>
-        </div>
-      </article>
-    </section>
+          </Button>
+        </Stack>
+      </Box>
+    </Box>
   );
 }
 
