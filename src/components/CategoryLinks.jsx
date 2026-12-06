@@ -6,7 +6,7 @@ import { categoryNames } from '../data/categories';
 
 function CategoryLinks({ activeCategory = null }) {
   return (
-    <Stack component="nav" aria-label="Категории" direction="row" spacing={1} useFlexGap flexWrap="wrap">
+    <Stack component="nav" aria-label="Категории" direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
       <Chip component={Link} to="/catalog" label="Все товары" clickable variant="outlined" />
       {Object.entries(categoryNames).map(([category, name]) => (
         <Chip

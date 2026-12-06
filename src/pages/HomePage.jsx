@@ -58,7 +58,7 @@ function HomePage() {
           <Typography sx={{ my: 2, fontSize: '1.1rem' }}>
             Компьютерная периферия и оборудование для игр, стримов и работы
           </Typography>
-          <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+          <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
             <Button component={Link} to="/catalog" variant="contained" size="large">
               Перейти в каталог
             </Button>

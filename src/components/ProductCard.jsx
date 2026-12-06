@@ -67,7 +67,7 @@ function ProductCard({ product, onAddToCart }) {
         <Box sx={{ mt: 'auto' }}>
           <ProductPrice product={product} />
 
-          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 1 }}>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>
             <Chip label={categoryNames[product.category]} size="small" variant="outlined" />
             <Chip
               label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}

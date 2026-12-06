@@ -55,7 +55,7 @@ function OrderPage() {
           </Typography>
         </Paper>
 
-        <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+        <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
           <Button component={Link} to="/catalog" variant="contained">
             Вернуться в каталог
           </Button>

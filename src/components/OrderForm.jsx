@@ -349,7 +349,7 @@ function OrderForm({ products, cartDetails, cartTotals, promoCode, initialProduc
         <FormHelperText>{getFieldError('agreement') || ' '}</FormHelperText>
       </FormControl>
 
-      <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
         <Button
           variant="contained"
           type="submit"

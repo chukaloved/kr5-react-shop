@@ -139,7 +139,7 @@ function ProductPage() {
               {product.title}
             </Typography>
 
-            <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
               <Chip
                 component={Link}
                 to={`/category/${product.category}`}
@@ -161,7 +161,7 @@ function ProductPage() {
 
             <ProductPrice product={product} size="h4" />
 
-            <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+            <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
               <Button
                 variant="contained"
                 size="large"
