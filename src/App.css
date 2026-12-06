@@ -493,3 +493,14 @@ textarea.form-field__control {
     align-items: start;
   }
 }
+
+.status-message {
+  padding: 16px;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.status-message--error {
+  border-left: 4px solid var(--color-danger);
+  color: var(--color-danger);
+}
