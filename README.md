@@ -54,6 +54,27 @@ npm run dev
   `StrictMode` эффекты в разработке запускаются дважды);
 - счётчик добавленных товаров тоже сохраняется в `localStorage`.
 
+## Практическая работа №22
+
+- установлен `react-router-dom`, приложение обёрнуто в `BrowserRouter`;
+- в `App.jsx` настроены маршруты `Routes` / `Route`:
+
+| Маршрут | Страница | Назначение |
+|---|---|---|
+| `/` | `HomePage` | главная: hero, преимущества, популярные товары |
+| `/catalog` | `CatalogPage` | каталог с поиском, фильтром и сортировкой |
+| `/catalog/:productId` | `ProductPage` | подробная страница товара |
+| `/order` | `OrderPage` | форма заявки |
+| `/cart` | `CartPage` | корзина (пока заготовка) |
+| `*` | `NotFoundPage` | страница 404 |
+
+- навигация в шапке сделана через `NavLink`, у активной ссылки свой стиль,
+  у ссылки «Главная» стоит `end`;
+- карточка ведёт на страницу товара через `Link` (название и «Подробнее»);
+- `ProductPage` получает `productId` через `useParams()`, переводит его в число и
+  ищет товар через `find()`; если товара нет, выводится «Товар не найден»;
+- переходы происходят без перезагрузки страницы.
+
 ## Структура проекта
 
 ```text
@@ -71,8 +92,12 @@ kr5-react-shop/
 │   ├── data/
 │   │   └── products.js
 │   ├── pages/
+│   │   ├── CartPage.jsx
 │   │   ├── CatalogPage.jsx
-│   │   └── OrderPage.jsx
+│   │   ├── HomePage.jsx
+│   │   ├── NotFoundPage.jsx
+│   │   ├── OrderPage.jsx
+│   │   └── ProductPage.jsx
 │   ├── utils/
 │   │   ├── formValidation.js
 │   │   └── productUtils.js
