@@ -28,11 +28,11 @@ export function sortProducts(products, sortType) {
   const productsCopy = [...products];
 
   if (sortType === 'price-asc') {
-    return productsCopy.sort((a, b) => a.price - b.price);
+    return productsCopy.sort((a, b) => getFinalPrice(a) - getFinalPrice(b));
   }
 
   if (sortType === 'price-desc') {
-    return productsCopy.sort((a, b) => b.price - a.price);
+    return productsCopy.sort((a, b) => getFinalPrice(b) - getFinalPrice(a));
   }
 
   if (sortType === 'title-asc') {

@@ -14,13 +14,20 @@ import {
 } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { categoryNames } from '../data/categories';
-import { formatPrice } from '../utils/productUtils';
+import ProductPrice from './ProductPrice';
 
 function ProductCard({ product, onAddToCart }) {
   const productUrl = `/catalog/${product.id}`;
 
   return (
-    <Card component="article" sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+    <Card component="article" sx={{ height: '100%', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+      <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 12, left: 12, zIndex: 1 }}>
+        {product.isPopular && <Chip label="Хит" color="primary" size="small" />}
+        {product.discountPercent > 0 && (
+          <Chip label={`−${product.discountPercent}%`} color="error" size="small" />
+        )}
+      </Stack>
+
       {product.image && (
         <CardMedia
           component="img"
@@ -31,7 +38,7 @@ function ProductCard({ product, onAddToCart }) {
         />
       )}
 
-      <CardContent sx={{ flexGrow: 1 }}>
+      <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
         <Typography variant="h6" component="h3" gutterBottom>
           <MuiLink component={Link} to={productUrl} color="inherit" underline="hover">
             {product.title}
@@ -42,19 +49,19 @@ function ProductCard({ product, onAddToCart }) {
           {product.description}
         </Typography>
 
-        <Typography variant="h6" component="p" sx={{ mb: 1 }}>
-          {formatPrice(product.price)}
-        </Typography>
+        <Box sx={{ mt: 'auto' }}>
+          <ProductPrice product={product} />
 
-        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
-          <Chip label={categoryNames[product.category]} size="small" variant="outlined" />
-          <Chip
-            label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
-            color={product.isAvailable ? 'success' : 'default'}
-            size="small"
-          />
-          <Chip label={`★ ${product.rating}`} size="small" variant="outlined" />
-        </Stack>
+          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 1 }}>
+            <Chip label={categoryNames[product.category]} size="small" variant="outlined" />
+            <Chip
+              label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
+              color={product.isAvailable ? 'success' : 'default'}
+              size="small"
+            />
+            <Chip label={`★ ${product.rating}`} size="small" variant="outlined" />
+          </Stack>
+        </Box>
       </CardContent>
 
       <CardActions sx={{ px: 2, pb: 2 }}>
@@ -68,7 +75,7 @@ function ProductCard({ product, onAddToCart }) {
             disabled={!product.isAvailable}
             onClick={() => onAddToCart(product)}
           >
-            {product.isAvailable ? 'Добавить' : 'Недоступно'}
+            {product.isAvailable ? 'В корзину' : 'Нет в наличии'}
           </Button>
         </Box>
       </CardActions>
