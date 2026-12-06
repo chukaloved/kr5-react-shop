@@ -142,8 +142,12 @@ function OrderPage() {
 
     if (errorCount > 0) {
       setFormMessage({ type: 'error', text: `Проверьте поля формы: ошибок — ${errorCount}.` });
-      const firstErrorField = event.currentTarget.querySelector('[aria-invalid="true"]');
-      firstErrorField?.focus();
+      const firstErrorName = Object.keys(errors)[0];
+      const firstErrorField = event.currentTarget.elements.namedItem(firstErrorName);
+
+      if (firstErrorField && typeof firstErrorField.focus === 'function') {
+        firstErrorField.focus();
+      }
       return;
     }
 
