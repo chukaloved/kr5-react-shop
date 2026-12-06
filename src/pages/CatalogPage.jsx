@@ -1,14 +1,19 @@
 // Страница каталога
 
 import { useEffect, useState } from 'react';
+import { getProducts } from '../api/productsApi';
 import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
-import { products } from '../data/products';
 import { getPreparedProducts } from '../utils/productUtils';
 
 const ADDED_COUNT_STORAGE_KEY = 'kr5-react-shop-added-count';
 
 function CatalogPage() {
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortType, setSortType] = useState('default');
@@ -16,6 +21,34 @@ function CatalogPage() {
     const savedCount = localStorage.getItem(ADDED_COUNT_STORAGE_KEY);
     return Number(savedCount) || 0;
   });
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadProducts() {
+      try {
+        setIsLoading(true);
+        setError('');
+
+        const loadedProducts = await getProducts({ signal: controller.signal });
+        setProducts(loadedProducts);
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          return;
+        }
+
+        setError(err.message || 'Не удалось загрузить товары.');
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    loadProducts();
+
+    return () => {
+      controller.abort();
+    };
+  }, [reloadKey]);
 
   useEffect(() => {
     localStorage.setItem(ADDED_COUNT_STORAGE_KEY, String(addedCount));
@@ -31,6 +64,10 @@ function CatalogPage() {
   const isFiltered =
     searchQuery !== '' || selectedCategory !== 'all' || sortType !== 'default';
 
+  function handleRetry() {
+    setReloadKey((prevKey) => prevKey + 1);
+  }
+
   function handleAddToCart(product) {
     console.log(`Товар добавлен: ${product.title}`);
     setAddedCount((prevCount) => prevCount + 1);
@@ -40,6 +77,22 @@ function CatalogPage() {
     setSearchQuery('');
     setSelectedCategory('all');
     setSortType('default');
+  }
+
+  if (isLoading) {
+    return <p className="status-message">Загрузка товаров...</p>;
+  }
+
+  if (error) {
+    return (
+      <section className="info-page">
+        <h1>Не удалось загрузить каталог</h1>
+        <p className="status-message status-message--error">{error}</p>
+        <button className="button" type="button" onClick={handleRetry}>
+          Попробовать снова
+        </button>
+      </section>
+    );
   }
 
   return (

@@ -1,6 +1,6 @@
 // Поиск, фильтр по категории и сортировка каталога
 
-import { categoryNames } from '../data/products';
+import { categoryNames } from '../data/categories';
 
 function CatalogControls({
   searchQuery,

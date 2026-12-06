@@ -1,12 +1,68 @@
 // Страница товара
 
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { categoryNames, products } from '../data/products';
+import { getProductById } from '../api/productsApi';
+import { categoryNames } from '../data/categories';
 import { formatPrice } from '../utils/productUtils';
 
 function ProductPage() {
   const { productId } = useParams();
-  const product = products.find((item) => item.id === Number(productId));
+
+  const [product, setProduct] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadProduct() {
+      try {
+        setIsLoading(true);
+        setError('');
+
+        const loadedProduct = await getProductById(productId, {
+          signal: controller.signal
+        });
+        setProduct(loadedProduct);
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          return;
+        }
+
+        setError(err.message || 'Не удалось загрузить товар.');
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    loadProduct();
+
+    return () => {
+      controller.abort();
+    };
+  }, [productId, reloadKey]);
+
+  function handleRetry() {
+    setReloadKey((prevKey) => prevKey + 1);
+  }
+
+  if (isLoading) {
+    return <p className="status-message">Загрузка товара...</p>;
+  }
+
+  if (error) {
+    return (
+      <section className="info-page">
+        <h1>Не удалось загрузить товар</h1>
+        <p className="status-message status-message--error">{error}</p>
+        <button className="button" type="button" onClick={handleRetry}>
+          Попробовать снова
+        </button>
+      </section>
+    );
+  }
 
   if (!product) {
     return (
