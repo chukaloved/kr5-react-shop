@@ -7,8 +7,10 @@ import ProductListSkeleton from '../components/ProductListSkeleton';
 import { ErrorState } from '../components/StatusViews';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 function FavoritesPage() {
+  useDocumentTitle('Избранное');
   const { products, isLoading, error, retry } = useProducts();
   const { favoriteIds, addToCart } = useShop();
 

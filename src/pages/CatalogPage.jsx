@@ -9,10 +9,12 @@ import { ErrorState } from '../components/StatusViews';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
 import { getPreparedProducts } from '../utils/productUtils';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const PAGE_SIZE = 6;
 
 function CatalogPage() {
+  useDocumentTitle('Каталог');
   const { products, isLoading, error, retry } = useProducts();
   const { addToCart } = useShop();
   const listTopRef = useRef(null);

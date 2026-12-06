@@ -20,8 +20,10 @@ import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
 import { calculateCartTotals, getCartDetails } from '../utils/cartUtils';
 import { formatPrice } from '../utils/productUtils';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 function CartPage() {
+  useDocumentTitle('Корзина');
   const { products, isLoading, error, retry } = useProducts();
   const { cartItems, promoCode, changeQuantity, removeFromCart, clearCart } = useShop();
 

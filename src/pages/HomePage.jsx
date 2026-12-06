@@ -7,6 +7,7 @@ import ProductList from '../components/ProductList';
 import ProductListSkeleton from '../components/ProductListSkeleton';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const advantages = [
   {
@@ -28,6 +29,7 @@ const advantages = [
 ];
 
 function HomePage() {
+  useDocumentTitle('Главная');
   const { products, isLoading } = useProducts();
   const { addToCart } = useShop();
   const popularProducts = products.filter((product) => product.isPopular);

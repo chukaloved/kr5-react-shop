@@ -2,8 +2,10 @@
 
 import { Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 function NotFoundPage() {
+  useDocumentTitle('Страница не найдена');
   return (
     <Stack spacing={2} sx={{ maxWidth: 640 }}>
       <Typography variant="h1" component="p" color="primary" sx={{ fontWeight: 700 }}>

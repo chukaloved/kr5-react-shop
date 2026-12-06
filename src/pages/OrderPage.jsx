@@ -28,6 +28,7 @@ import { useShop } from '../hooks/useShop';
 import { calculateCartTotals, getCartDetails } from '../utils/cartUtils';
 import { formatPhone, MAX_ORDER_QUANTITY, validateOrderForm } from '../utils/formValidation';
 import { formatPrice, getFinalPrice } from '../utils/productUtils';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const ORDER_DRAFT_STORAGE_KEY = 'kr5-react-shop-order-draft';
 
@@ -54,6 +55,7 @@ function loadDraft() {
 }
 
 function OrderPage() {
+  useDocumentTitle('Оформление заказа');
   const [searchParams] = useSearchParams();
   const { products } = useProducts();
   const { cartItems, promoCode, clearCart } = useShop();

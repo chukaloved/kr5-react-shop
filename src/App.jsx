@@ -5,6 +5,7 @@ import { Route, Routes } from 'react-router-dom';
 import AppNotification from './components/AppNotification';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import ScrollToTop from './components/ScrollToTop';
 import CartPage from './pages/CartPage';
 import CatalogPage from './pages/CatalogPage';
 import CategoryPage from './pages/CategoryPage';
@@ -17,6 +18,7 @@ import ProductPage from './pages/ProductPage';
 function App() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <ScrollToTop />
       <Header />
 
       <Container component="main" maxWidth="lg" sx={{ flexGrow: 1, py: { xs: 3, md: 4 } }}>

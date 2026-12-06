@@ -11,11 +11,14 @@ import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
 import { filterProductsByCategory } from '../utils/productUtils';
 import NotFoundPage from './NotFoundPage';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 function CategoryPage() {
   const { categoryId } = useParams();
   const { products, isLoading, error, retry } = useProducts();
   const { addToCart } = useShop();
+
+  useDocumentTitle(categoryNames[categoryId]);
 
   if (!categoryNames[categoryId]) {
     return <NotFoundPage />;
