@@ -1,7 +1,8 @@
 // Карточка товара
 
-function ProductCard({ product }) {
-  const formattedPrice = `${product.price.toLocaleString('ru-RU')} ₽`;
+import { formatPrice } from '../utils/productUtils';
+
+function ProductCard({ product, onAddToCart }) {
   const imageSrc = `${import.meta.env.BASE_URL}${product.image}`;
 
   return (
@@ -20,7 +21,7 @@ function ProductCard({ product }) {
       <div className="product-card__body">
         <h3 className="product-card__title">{product.title}</h3>
         <p className="product-card__description">{product.description}</p>
-        <p className="product-card__price">{formattedPrice}</p>
+        <p className="product-card__price">{formatPrice(product.price)}</p>
         <p className="product-card__rating">Рейтинг: {product.rating}</p>
         <p
           className={
@@ -31,6 +32,15 @@ function ProductCard({ product }) {
         >
           {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
         </p>
+
+        <button
+          className="product-card__button"
+          type="button"
+          disabled={!product.isAvailable}
+          onClick={() => onAddToCart(product)}
+        >
+          {product.isAvailable ? 'Добавить' : 'Недоступно'}
+        </button>
       </div>
     </article>
   );
