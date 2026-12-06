@@ -4,7 +4,8 @@ import { Stack, Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
 import CategoryLinks from '../components/CategoryLinks';
 import ProductList from '../components/ProductList';
-import { ErrorState, LoadingState } from '../components/StatusViews';
+import ProductListSkeleton from '../components/ProductListSkeleton';
+import { ErrorState } from '../components/StatusViews';
 import { categoryNames } from '../data/categories';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
@@ -21,7 +22,7 @@ function CategoryPage() {
   }
 
   if (isLoading) {
-    return <LoadingState text="Загрузка товаров..." />;
+    return <ProductListSkeleton count={3} />;
   }
 
   if (error) {

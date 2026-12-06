@@ -3,7 +3,8 @@
 import { Alert, Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList';
-import { ErrorState, LoadingState } from '../components/StatusViews';
+import ProductListSkeleton from '../components/ProductListSkeleton';
+import { ErrorState } from '../components/StatusViews';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
 
@@ -14,7 +15,7 @@ function FavoritesPage() {
   const favoriteProducts = products.filter((product) => favoriteIds.includes(product.id));
 
   if (isLoading) {
-    return <LoadingState text="Загрузка товаров..." />;
+    return <ProductListSkeleton count={3} />;
   }
 
   if (error) {

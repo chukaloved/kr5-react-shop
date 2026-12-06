@@ -1,21 +1,26 @@
 // Страница каталога
 
-import { Box, Button, Stack, Typography } from '@mui/material';
-import { useState } from 'react';
+import { Box, Button, Pagination, Stack, Typography } from '@mui/material';
+import { useRef, useState } from 'react';
 import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
-import { ErrorState, LoadingState } from '../components/StatusViews';
+import ProductListSkeleton from '../components/ProductListSkeleton';
+import { ErrorState } from '../components/StatusViews';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
 import { getPreparedProducts } from '../utils/productUtils';
 
+const PAGE_SIZE = 6;
+
 function CatalogPage() {
   const { products, isLoading, error, retry } = useProducts();
   const { addToCart } = useShop();
+  const listTopRef = useRef(null);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortType, setSortType] = useState('default');
+  const [page, setPage] = useState(1);
 
   const visibleProducts = getPreparedProducts(
     products,
@@ -24,17 +29,33 @@ function CatalogPage() {
     sortType
   );
 
+  const pageCount = Math.ceil(visibleProducts.length / PAGE_SIZE);
+  const currentPage = Math.min(page, Math.max(pageCount, 1));
+  const pageProducts = visibleProducts.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  );
+
   const isFiltered =
     searchQuery !== '' || selectedCategory !== 'all' || sortType !== 'default';
+
+  function updateFilter(setter) {
+    return (value) => {
+      setter(value);
+      setPage(1);
+    };
+  }
 
   function handleReset() {
     setSearchQuery('');
     setSelectedCategory('all');
     setSortType('default');
+    setPage(1);
   }
 
-  if (isLoading) {
-    return <LoadingState text="Загрузка товаров..." />;
+  function handlePageChange(event, value) {
+    setPage(value);
+    listTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   if (error) {
@@ -43,22 +64,24 @@ function CatalogPage() {
 
   return (
     <Stack component="section" spacing={3} aria-labelledby="catalog-title">
-      <Box>
+      <Box ref={listTopRef} sx={{ scrollMarginTop: 96 }}>
         <Typography id="catalog-title" variant="h4" component="h1" gutterBottom>
           Каталог товаров
         </Typography>
-        <Typography color="text.secondary">
-          Найдено товаров: <strong>{visibleProducts.length}</strong>
-        </Typography>
+        {!isLoading && (
+          <Typography color="text.secondary" aria-live="polite">
+            Найдено товаров: <strong>{visibleProducts.length}</strong>
+          </Typography>
+        )}
       </Box>
 
       <CatalogControls
         searchQuery={searchQuery}
         selectedCategory={selectedCategory}
         sortType={sortType}
-        onSearchChange={setSearchQuery}
-        onCategoryChange={setSelectedCategory}
-        onSortChange={setSortType}
+        onSearchChange={updateFilter(setSearchQuery)}
+        onCategoryChange={updateFilter(setSelectedCategory)}
+        onSortChange={updateFilter(setSortType)}
       />
 
       {isFiltered && (
@@ -67,7 +90,27 @@ function CatalogPage() {
         </Button>
       )}
 
-      <ProductList products={visibleProducts} onAddToCart={addToCart} />
+      {isLoading ? (
+        <ProductListSkeleton />
+      ) : (
+        <ProductList products={pageProducts} onAddToCart={addToCart} />
+      )}
+
+      {pageCount > 1 && (
+        <Pagination
+          count={pageCount}
+          page={currentPage}
+          onChange={handlePageChange}
+          color="primary"
+          sx={{ alignSelf: 'center' }}
+          getItemAriaLabel={(type, itemPage, selected) => {
+            if (type === 'page') {
+              return selected ? `Страница ${itemPage}, текущая` : `Перейти на страницу ${itemPage}`;
+            }
+            return type === 'next' ? 'Следующая страница' : 'Предыдущая страница';
+          }}
+        />
+      )}
     </Stack>
   );
 }
