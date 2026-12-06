@@ -1,8 +1,9 @@
 // Страница избранных товаров
 
-import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList';
+import { ErrorState, LoadingState } from '../components/StatusViews';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
 
@@ -13,22 +14,11 @@ function FavoritesPage() {
   const favoriteProducts = products.filter((product) => favoriteIds.includes(product.id));
 
   if (isLoading) {
-    return (
-      <Box sx={{ display: 'grid', placeItems: 'center', minHeight: 240 }}>
-        <CircularProgress />
-      </Box>
-    );
+    return <LoadingState text="Загрузка товаров..." />;
   }
 
   if (error) {
-    return (
-      <Stack spacing={2} sx={{ maxWidth: 560 }}>
-        <Alert severity="error">Не удалось загрузить товары: {error}</Alert>
-        <Button variant="contained" onClick={retry} sx={{ alignSelf: 'start' }}>
-          Попробовать снова
-        </Button>
-      </Stack>
-    );
+    return <ErrorState title="Не удалось загрузить товары" error={error} onRetry={retry} />;
   }
 
   return (

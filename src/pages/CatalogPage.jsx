@@ -1,9 +1,10 @@
 // Страница каталога
 
-import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { Box, Button, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
 import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
+import { ErrorState, LoadingState } from '../components/StatusViews';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
 import { getPreparedProducts } from '../utils/productUtils';
@@ -33,23 +34,11 @@ function CatalogPage() {
   }
 
   if (isLoading) {
-    return (
-      <Box sx={{ display: 'grid', placeItems: 'center', minHeight: 240 }}>
-        <CircularProgress />
-        <Typography sx={{ mt: 2 }}>Загрузка товаров...</Typography>
-      </Box>
-    );
+    return <LoadingState text="Загрузка товаров..." />;
   }
 
   if (error) {
-    return (
-      <Stack spacing={2} sx={{ maxWidth: 560 }}>
-        <Alert severity="error">Не удалось загрузить каталог: {error}</Alert>
-        <Button variant="contained" type="button" onClick={retry} sx={{ alignSelf: 'start' }}>
-          Попробовать снова
-        </Button>
-      </Stack>
-    );
+    return <ErrorState title="Не удалось загрузить каталог" error={error} onRetry={retry} />;
   }
 
   return (

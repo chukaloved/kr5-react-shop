@@ -5,7 +5,6 @@ import {
   Alert,
   Box,
   Button,
-  CircularProgress,
   Divider,
   IconButton,
   Link as MuiLink,
@@ -16,6 +15,7 @@ import {
 import { Link } from 'react-router-dom';
 import PromoCodeForm from '../components/PromoCodeForm';
 import QuantityControl from '../components/QuantityControl';
+import { ErrorState, LoadingState } from '../components/StatusViews';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
 import { calculateCartTotals, getCartDetails } from '../utils/cartUtils';
@@ -29,22 +29,11 @@ function CartPage() {
   const totals = calculateCartTotals(cartDetails, promoCode);
 
   if (isLoading) {
-    return (
-      <Box sx={{ display: 'grid', placeItems: 'center', minHeight: 240 }}>
-        <CircularProgress />
-      </Box>
-    );
+    return <LoadingState text="Загрузка товаров..." />;
   }
 
   if (error) {
-    return (
-      <Stack spacing={2} sx={{ maxWidth: 560 }}>
-        <Alert severity="error">Не удалось загрузить товары корзины: {error}</Alert>
-        <Button variant="contained" onClick={retry} sx={{ alignSelf: 'start' }}>
-          Попробовать снова
-        </Button>
-      </Stack>
-    );
+    return <ErrorState title="Не удалось загрузить товары корзины" error={error} onRetry={retry} />;
   }
 
   if (cartDetails.length === 0) {

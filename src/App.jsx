@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 import Header from './components/Header';
 import CartPage from './pages/CartPage';
 import CatalogPage from './pages/CatalogPage';
+import CategoryPage from './pages/CategoryPage';
 import FavoritesPage from './pages/FavoritesPage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -23,6 +24,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/catalog/:productId" element={<ProductPage />} />
+          <Route path="/category/:categoryId" element={<CategoryPage />} />
           <Route path="/order" element={<OrderPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />

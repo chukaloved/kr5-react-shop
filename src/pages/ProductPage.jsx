@@ -127,7 +127,13 @@ function ProductPage() {
           </Typography>
 
           <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
-            <Chip label={categoryNames[product.category]} variant="outlined" />
+            <Chip
+              component={Link}
+              to={`/category/${product.category}`}
+              label={categoryNames[product.category]}
+              clickable
+              variant="outlined"
+            />
             <Chip
               label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
               color={product.isAvailable ? 'success' : 'default'}

@@ -2,6 +2,7 @@
 
 import { Box, Button, Card, CardContent, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
+import CategoryLinks from '../components/CategoryLinks';
 import ProductList from '../components/ProductList';
 import { useProducts } from '../hooks/useProducts';
 import { useShop } from '../hooks/useShop';
@@ -69,6 +70,13 @@ function HomePage() {
             </Button>
           </Stack>
         </Box>
+      </Box>
+
+      <Box component="section" aria-labelledby="categories-title">
+        <Typography id="categories-title" variant="h5" component="h2" gutterBottom>
+          Категории
+        </Typography>
+        <CategoryLinks />
       </Box>
 
       <Box component="section" aria-labelledby="advantages-title">
