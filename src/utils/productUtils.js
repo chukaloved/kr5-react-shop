@@ -55,3 +55,11 @@ export function getPreparedProducts(products, query, category, sortType) {
 
   return result;
 }
+
+export function getFinalPrice(product) {
+  if (!product.discountPercent) {
+    return product.price;
+  }
+
+  return Math.round((product.price * (100 - product.discountPercent)) / 100);
+}

@@ -4,6 +4,7 @@ import { Box, Button, Card, CardContent, Stack, Typography } from '@mui/material
 import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList';
 import { useProducts } from '../hooks/useProducts';
+import { useShop } from '../hooks/useShop';
 
 const advantages = [
   {
@@ -26,6 +27,7 @@ const advantages = [
 
 function HomePage() {
   const { products } = useProducts();
+  const { addToCart } = useShop();
   const popularProducts = products.filter((product) => product.isPopular);
 
   return (
@@ -101,10 +103,7 @@ function HomePage() {
         <Typography id="popular-title" variant="h5" component="h2" gutterBottom>
           Популярные товары
         </Typography>
-        <ProductList
-          products={popularProducts}
-          onAddToCart={(product) => console.log(`Товар добавлен: ${product.title}`)}
-        />
+        <ProductList products={popularProducts} onAddToCart={addToCart} />
       </Box>
     </Stack>
   );

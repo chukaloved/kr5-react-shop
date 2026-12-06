@@ -1,29 +1,20 @@
 // Страница каталога
 
-import { useEffect, useState } from 'react';
 import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
-
+import { useState } from 'react';
 import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
 import { useProducts } from '../hooks/useProducts';
+import { useShop } from '../hooks/useShop';
 import { getPreparedProducts } from '../utils/productUtils';
-
-const ADDED_COUNT_STORAGE_KEY = 'kr5-react-shop-added-count';
 
 function CatalogPage() {
   const { products, isLoading, error, retry } = useProducts();
+  const { addToCart } = useShop();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortType, setSortType] = useState('default');
-  const [addedCount, setAddedCount] = useState(() => {
-    const savedCount = localStorage.getItem(ADDED_COUNT_STORAGE_KEY);
-    return Number(savedCount) || 0;
-  });
-
-  useEffect(() => {
-    localStorage.setItem(ADDED_COUNT_STORAGE_KEY, String(addedCount));
-  }, [addedCount]);
 
   const visibleProducts = getPreparedProducts(
     products,
@@ -34,11 +25,6 @@ function CatalogPage() {
 
   const isFiltered =
     searchQuery !== '' || selectedCategory !== 'all' || sortType !== 'default';
-
-  function handleAddToCart(product) {
-    console.log(`Товар добавлен: ${product.title}`);
-    setAddedCount((prevCount) => prevCount + 1);
-  }
 
   function handleReset() {
     setSearchQuery('');
@@ -74,8 +60,6 @@ function CatalogPage() {
         </Typography>
         <Typography color="text.secondary">
           Найдено товаров: <strong>{visibleProducts.length}</strong>
-          {' · '}
-          Добавлено товаров: <strong>{addedCount}</strong>
         </Typography>
       </Box>
 
@@ -94,7 +78,7 @@ function CatalogPage() {
         </Button>
       )}
 
-      <ProductList products={visibleProducts} onAddToCart={handleAddToCart} />
+      <ProductList products={visibleProducts} onAddToCart={addToCart} />
     </Stack>
   );
 }

@@ -3,6 +3,7 @@
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { AppBar, Badge, Box, Button, Toolbar, Typography } from '@mui/material';
 import { Link, NavLink } from 'react-router-dom';
+import { useShop } from '../hooks/useShop';
 
 const navItems = [
   { to: '/', label: 'Главная', end: true },
@@ -18,6 +19,8 @@ const navButtonSx = {
 };
 
 function Header() {
+  const { cartCount } = useShop();
+
   return (
     <AppBar position="sticky" elevation={0}>
       <Toolbar sx={{ gap: 1, flexWrap: 'wrap', py: 1 }}>
@@ -54,8 +57,9 @@ function Header() {
             to="/cart"
             color="inherit"
             sx={navButtonSx}
+            aria-label={`Корзина, товаров: ${cartCount}`}
             startIcon={
-              <Badge badgeContent={0} color="secondary">
+              <Badge badgeContent={cartCount} color="secondary">
                 <ShoppingCartIcon />
               </Badge>
             }

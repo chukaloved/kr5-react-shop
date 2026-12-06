@@ -2,6 +2,7 @@
 
 import { Box, Container } from '@mui/material';
 import { Route, Routes } from 'react-router-dom';
+import AppNotification from './components/AppNotification';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import CartPage from './pages/CartPage';
@@ -28,6 +29,7 @@ function App() {
       </Container>
 
       <Footer />
+      <AppNotification />
     </Box>
   );
 }
