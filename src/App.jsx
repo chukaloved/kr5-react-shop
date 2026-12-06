@@ -1,7 +1,7 @@
 // Главный компонент приложения и маршруты
 
+import { Box, Container } from '@mui/material';
 import { Route, Routes } from 'react-router-dom';
-import './App.css';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import CartPage from './pages/CartPage';
@@ -13,10 +13,10 @@ import ProductPage from './pages/ProductPage';
 
 function App() {
   return (
-    <div className="app">
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <Header />
 
-      <main className="app-main">
+      <Container component="main" maxWidth="lg" sx={{ flexGrow: 1, py: { xs: 3, md: 4 } }}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/catalog" element={<CatalogPage />} />
@@ -25,10 +25,10 @@ function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
-      </main>
+      </Container>
 
       <Footer />
-    </div>
+    </Box>
   );
 }
 

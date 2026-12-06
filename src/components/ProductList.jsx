@@ -1,26 +1,25 @@
 // Список карточек товаров
 
+import { Alert, Box } from '@mui/material';
 import ProductCard from './ProductCard';
 
 function ProductList({ products, onAddToCart }) {
   if (products.length === 0) {
-    return (
-      <p className="products-empty">
-        По выбранным условиям товары не найдены.
-      </p>
-    );
+    return <Alert severity="info">По выбранным условиям товары не найдены.</Alert>;
   }
 
   return (
-    <div className="products-grid">
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
+        gap: 3
+      }}
+    >
       {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          onAddToCart={onAddToCart}
-        />
+        <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
       ))}
-    </div>
+    </Box>
   );
 }
 

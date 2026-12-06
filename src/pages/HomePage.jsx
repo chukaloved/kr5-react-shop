@@ -1,5 +1,6 @@
 // Главная страница
 
+import { Box, Button, Card, CardContent, Stack, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getProducts } from '../api/productsApi';
@@ -44,49 +45,84 @@ function HomePage() {
   const popularProducts = products.filter((product) => product.isPopular);
 
   return (
-    <div className="home-page">
-      <section
-        className="hero"
-        style={{
-          backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-1280.webp)`
+    <Stack spacing={5}>
+      <Box
+        component="section"
+        sx={{
+          display: 'grid',
+          alignItems: 'end',
+          minHeight: { xs: 320, md: 420 },
+          p: { xs: 2, md: 4 },
+          borderRadius: 3,
+          color: '#ffffff',
+          bgcolor: 'primary.dark',
+          backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-1280.webp)`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
         }}
       >
-        <div className="hero__content">
-          <h1 className="hero__title">DeviceHub</h1>
-          <p className="hero__text">
+        <Box sx={{ maxWidth: 560, p: 3, borderRadius: 2, bgcolor: 'rgba(0, 1, 13, 0.6)' }}>
+          <Typography variant="h2" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '2.25rem', md: '3.5rem' } }}>
+            DeviceHub
+          </Typography>
+          <Typography sx={{ my: 2, fontSize: '1.1rem' }}>
             Компьютерная периферия и оборудование для игр, стримов и работы
-          </p>
-          <div className="hero__actions">
-            <Link className="button" to="/catalog">
+          </Typography>
+          <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+            <Button component={Link} to="/catalog" variant="contained" size="large">
               Перейти в каталог
-            </Link>
-            <Link className="button button--light" to="/order">
+            </Button>
+            <Button
+              component={Link}
+              to="/order"
+              variant="contained"
+              size="large"
+              sx={{ bgcolor: '#ffffff', color: 'primary.main', '&:hover': { bgcolor: '#ebe5df' } }}
+            >
               Оставить заявку
-            </Link>
-          </div>
-        </div>
-      </section>
+            </Button>
+          </Stack>
+        </Box>
+      </Box>
 
-      <section aria-labelledby="advantages-title">
-        <h2 id="advantages-title">Преимущества DeviceHub</h2>
-        <ul className="advantages">
+      <Box component="section" aria-labelledby="advantages-title">
+        <Typography id="advantages-title" variant="h5" component="h2" gutterBottom>
+          Преимущества DeviceHub
+        </Typography>
+        <Box
+          component="ul"
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: 2,
+            m: 0,
+            p: 0,
+            listStyle: 'none'
+          }}
+        >
           {advantages.map((item) => (
-            <li className="advantages__item" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
+            <Card component="li" key={item.title} elevation={0}>
+              <CardContent>
+                <Typography variant="h6" component="h3" gutterBottom>
+                  {item.title}
+                </Typography>
+                <Typography color="text.secondary">{item.text}</Typography>
+              </CardContent>
+            </Card>
           ))}
-        </ul>
-      </section>
+        </Box>
+      </Box>
 
-      <section aria-labelledby="popular-title">
-        <h2 id="popular-title">Популярные товары</h2>
+      <Box component="section" aria-labelledby="popular-title">
+        <Typography id="popular-title" variant="h5" component="h2" gutterBottom>
+          Популярные товары
+        </Typography>
         <ProductList
           products={popularProducts}
           onAddToCart={(product) => console.log(`Товар добавлен: ${product.title}`)}
         />
-      </section>
-    </div>
+      </Box>
+    </Stack>
   );
 }
 
