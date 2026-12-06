@@ -1,6 +1,6 @@
 // Поле формы с подписью и текстом ошибки
 
-import { TextField } from '@mui/material';
+import { MenuItem, TextField } from '@mui/material';
 
 function FormField({
   label,
@@ -9,9 +9,12 @@ function FormField({
   value,
   error,
   onChange,
+  onBlur,
   placeholder = '',
   as = 'input',
-  required = false
+  required = false,
+  options = null,
+  ...inputProps
 }) {
   return (
     <TextField
@@ -21,6 +24,7 @@ function FormField({
       type={type}
       value={value}
       onChange={onChange}
+      onBlur={onBlur}
       placeholder={placeholder}
       required={required}
       error={Boolean(error)}
@@ -28,7 +32,16 @@ function FormField({
       fullWidth
       multiline={as === 'textarea'}
       rows={as === 'textarea' ? 4 : undefined}
-    />
+      select={Boolean(options)}
+      slotProps={{ htmlInput: inputProps }}
+    >
+      {options &&
+        options.map((option) => (
+          <MenuItem key={option.value} value={option.value} disabled={option.disabled}>
+            {option.label}
+          </MenuItem>
+        ))}
+    </TextField>
   );
 }
 

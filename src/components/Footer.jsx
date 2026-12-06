@@ -13,7 +13,7 @@ function Footer() {
   return (
     <Box component="footer" sx={{ bgcolor: '#00010d', color: '#ffffff', py: 3, mt: 'auto' }}>
       <Container maxWidth="lg">
-        <Stack component="nav" aria-label="Навигация в подвале" direction="row" spacing={2} useFlexGap flexWrap="wrap" sx={{ mb: 1 }}>
+        <Stack component="nav" aria-label="Навигация в подвале" direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', mb: 1 }}>
           {footerLinks.map((item) => (
             <MuiLink key={item.to} component={Link} to={item.to} color="inherit">
               {item.label}

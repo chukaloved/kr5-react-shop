@@ -1,10 +1,13 @@
 // Главная страница
 
 import { Box, Button, Card, CardContent, Stack, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getProducts } from '../api/productsApi';
+import CategoryLinks from '../components/CategoryLinks';
 import ProductList from '../components/ProductList';
+import ProductListSkeleton from '../components/ProductListSkeleton';
+import { useProducts } from '../hooks/useProducts';
+import { useShop } from '../hooks/useShop';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const advantages = [
   {
@@ -26,22 +29,9 @@ const advantages = [
 ];
 
 function HomePage() {
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    getProducts({ signal: controller.signal })
-      .then(setProducts)
-      .catch((err) => {
-        if (err.name !== 'AbortError') {
-          console.error(err);
-        }
-      });
-
-    return () => controller.abort();
-  }, []);
-
+  useDocumentTitle('Главная');
+  const { products, isLoading } = useProducts();
+  const { addToCart } = useShop();
   const popularProducts = products.filter((product) => product.isPopular);
 
   return (
@@ -68,7 +58,7 @@ function HomePage() {
           <Typography sx={{ my: 2, fontSize: '1.1rem' }}>
             Компьютерная периферия и оборудование для игр, стримов и работы
           </Typography>
-          <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+          <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
             <Button component={Link} to="/catalog" variant="contained" size="large">
               Перейти в каталог
             </Button>
@@ -83,6 +73,13 @@ function HomePage() {
             </Button>
           </Stack>
         </Box>
+      </Box>
+
+      <Box component="section" aria-labelledby="categories-title">
+        <Typography id="categories-title" variant="h5" component="h2" gutterBottom>
+          Категории
+        </Typography>
+        <CategoryLinks />
       </Box>
 
       <Box component="section" aria-labelledby="advantages-title">
@@ -117,10 +114,11 @@ function HomePage() {
         <Typography id="popular-title" variant="h5" component="h2" gutterBottom>
           Популярные товары
         </Typography>
-        <ProductList
-          products={popularProducts}
-          onAddToCart={(product) => console.log(`Товар добавлен: ${product.title}`)}
-        />
+        {isLoading ? (
+          <ProductListSkeleton count={3} />
+        ) : (
+          <ProductList products={popularProducts} onAddToCart={addToCart} />
+        )}
       </Box>
     </Stack>
   );
