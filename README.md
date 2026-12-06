@@ -75,13 +75,37 @@ npm run dev
   ищет товар через `find()`; если товара нет, выводится «Товар не найден»;
 - переходы происходят без перезагрузки страницы.
 
+## Практическая работа №23
+
+- товары перенесены из `src/data/products.js` в `public/products.json`
+  (файл удалён, чтобы данные не дублировались); названия категорий остались
+  в `src/data/categories.js`;
+- создан API-слой `src/api/productsApi.js`:
+  - `requestJson(url, options)` — `fetch`, проверка `response.ok`, разбор JSON;
+  - `getProducts(options)` — список товаров;
+  - `getProductById(productId, options)` — один товар или `null`;
+- компоненты не знают, откуда берутся данные: чтобы перейти на backend, достаточно
+  заменить адрес в `productsApi.js` (например, на `/api/products` и `/api/products/:id`);
+- `CatalogPage` хранит `products`, `isLoading`, `error`, `reloadKey`, загружает товары
+  в `useEffect`, показывает загрузку, ошибку и кнопку «Попробовать снова»;
+- `ProductPage` загружает товар по `productId`, отдельно обрабатывает загрузку,
+  ошибку и ситуацию «товар не найден»;
+- запрос отменяется через `AbortController`, если пользователь ушёл со страницы
+  или открыл другой товар; `AbortError` не показывается как ошибка.
+
+Проверка ошибки: временно переименовать `public/products.json` — каталог покажет
+сообщение об ошибке и кнопку повторной загрузки.
+
 ## Структура проекта
 
 ```text
 kr5-react-shop/
 ├── public/
-│   └── images/
+│   ├── images/
+│   └── products.json
 ├── src/
+│   ├── api/
+│   │   └── productsApi.js
 │   ├── components/
 │   │   ├── CatalogControls.jsx
 │   │   ├── FormField.jsx
@@ -90,7 +114,7 @@ kr5-react-shop/
 │   │   ├── ProductCard.jsx
 │   │   └── ProductList.jsx
 │   ├── data/
-│   │   └── products.js
+│   │   └── categories.js
 │   ├── pages/
 │   │   ├── CartPage.jsx
 │   │   ├── CatalogPage.jsx
